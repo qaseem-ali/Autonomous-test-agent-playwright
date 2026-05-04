@@ -22,6 +22,13 @@ A self-driving QA pipeline that crawls any public website and executes a real, m
 5. **Healer** automatically retries any test whose error matches `timeout | navigation | net:: | ERR_` once. If the retry passes, the test is marked **healed** in the report.
 
 ---
+## 📊 Live Dashboard Preview
+
+![Dashboard](./1.png)
+
+## 🔍 Sample Test Execution
+
+![Execution](./2.png)
 
 ## 🧪 QA Coverage (10 categories)
 
