@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Autonomous QA Agent</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
+    <meta name="theme-color" content="#0d1117" />
+    <meta name="description"
+        content="Autonomous QA Agent — crawler / planner / generator / executor pipeline with live dashboard." />
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1>🤖 Autonomous QA Agent</h1>
+            <p>Crawler → Planner → Generator → Executor (with Healer). Live QA testing, no AI key needed.</p>
+        </header>
+
+        <!-- 1. Input -->
+        <section class="panel">
+            <h2>1. Target URL</h2>
+            <div class="input-row">
+                <input id="urlInput" type="url" placeholder="https://example.com" />
+                <button id="runBtn" class="btn">▶ Run QA Suite</button>
+            </div>
+            <div class="connection"><span id="wsDot" class="dot"></span><span id="wsText">Disconnected</span></div>
+        </section>
+
+        <!-- 2. Agents -->
+        <section class="panel">
+            <h2>2. Agents</h2>
+            <div class="panel-sub">Each agent runs sequentially and streams logs to this dashboard.</div>
+            <div id="agents" class="agents"></div>
+        </section>
+
+        <!-- 3. Coverage -->
+        <section class="panel">
+            <h2>3. QA Coverage</h2>
+            <div class="panel-sub">What we are testing, why, and live pass/fail per category.</div>
+            <div id="coverage" class="coverage"></div>
+        </section>
+
+        <!-- 4. Live feed -->
+        <section class="panel">
+            <h2>4. Live Test Feed</h2>
+            <div id="liveCounters" class="panel-sub">Idle</div>
+            <div class="live-progress">
+                <div id="progressFill"></div>
+            </div>
+            <div id="liveFeed" class="live-feed"></div>
+        </section>
+
+        <!-- 5. Summary -->
+        <section class="panel">
+            <h2>5. Summary</h2>
+            <div class="summary-row">
+                <div class="summary-card total">
+                    <div class="v" id="sTotal">0</div>
+                    <div class="l">Total</div>
+                </div>
+                <div class="summary-card passed">
+                    <div class="v" id="sPassed">0</div>
+                    <div class="l">Passed</div>
+                </div>
+                <div class="summary-card failed">
+                    <div class="v" id="sFailed">0</div>
+                    <div class="l">Failed</div>
+                </div>
+                <div class="summary-card skipped">
+                    <div class="v" id="sSkipped">0</div>
+                    <div class="l">Skipped</div>
+                </div>
+                <div class="summary-card healed">
+                    <div class="v" id="sHealed">0</div>
+                    <div class="l">Healed</div>
+                </div>
+            </div>
+            <button id="downloadBtn" class="btn secondary" disabled>📥 Download QA Report (JSON)</button>
+        </section>
+
+        <footer>Autonomous QA Agent · Crawler/Planner/Generator/Executor · WebSocket live mode</footer>
+    </div>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
